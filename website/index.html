@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamCam Studio — Convierte tu Android o iPhone en una Webcam Pro</title>
+  <meta name="description" content="Convierte tu teléfono Android o iPhone en una cámara web profesional para Windows y Mac. Conexión USB gratuita, Wi-Fi automático mDNS, formatos 9:16/16:9/4:5/1:1 y micrófono en tiempo real." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <style>
+    :root {
+      --bg: #080b11;
+      --panel: #101521;
+      --border: rgba(255,255,255,.09);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #6366f1;
+      --green: #10b981;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(56,189,248,.12), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(99,102,241,.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(8,11,17,.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-bar {
+      display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+    }
+    .lang-btn {
+      background: none; border: none; color: var(--muted); font-weight: 700; font-size: 11px;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: rgba(56,189,248,.22); color: #bae6fd; }
+
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.38); color: #6ee7b7;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px); font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.03em; max-width: 820px; margin: 0 auto 18px;
+    }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 22px; border-radius: 13px; font-weight: 700; font-size: 14.5px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .94; }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #fff; box-shadow: 0 10px 28px rgba(56,189,248,.28); }
+    .btn-secondary { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text); }
+
+    section { padding: 48px 0; }
+    .sec-title { font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 10px; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 34px; font-size: 15px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+    }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .formats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+      margin-top: 16px;
+    }
+    .fmt-box {
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .fmt-box strong { display: block; font-size: 20px; color: var(--cyan); }
+    .fmt-box span { font-size: 12.5px; color: var(--muted); }
+
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; max-width: 760px; margin: 0 auto; }
+    .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 26px; }
+    .price-card.pro { border-color: rgba(168,85,247,.55); background: linear-gradient(160deg, rgba(168,85,247,.12), var(--panel) 55%); }
+    .price-num { font-size: 34px; font-weight: 800; margin: 10px 0 14px; }
+    .price-num span { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .price-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #cbd5e1; margin-bottom: 18px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 40px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/app-icon.png" alt="StreamCam Studio" />
+        <span>StreamCam Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Funciones</a>
+        <a href="#downloads" data-i18n="navDownloads">Descargar</a>
+        <a href="#pricing" data-i18n="navPricing">Precios</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacidad</a>
+        <div class="lang-bar">
+          <button class="lang-btn active" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('pt')">PT</button>
+          <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="badge" data-i18n="heroBadge">USB 100% Gratis • Android &amp; iPhone • Micrófono en tiempo real</div>
+    <h1><span data-i18n="heroTitle1">Convierte tu teléfono en una</span> <span class="grad" data-i18n="heroTitle2">cámara web profesional</span></h1>
+    <p data-i18n="heroDesc">Transmite desde tu Android o iPhone a Windows por cable USB gratuito o Wi-Fi automático. Formatos listos para TikTok, Instagram y YouTube, zoom real y micrófono sin retardo.</p>
+    <div class="cta-row" id="downloads">
+      <a class="btn btn-primary" id="winDownloadBtn" href="https://github.com/YOUR_GITHUB_USER/streamcam-studio/releases/latest/download/StreamCam.Studio.Setup.exe" data-i18n="btnWin">Descargar para Windows (Setup.exe)</a>
+      <a class="btn btn-secondary" href="assets/Guia_Usuario_StreamCam_Studio.pdf" target="_blank" data-i18n="btnPdf">Guía del Usuario (PDF)</a>
+    </div>
+  </header>
+
+  <section id="features" class="container">
+    <h2 class="sec-title" data-i18n="featTitle">Pensado para creadores, clases y videollamadas</h2>
+    <p class="sec-sub" data-i18n="featSub">Calidad real de la cámara de tu teléfono en OBS Studio, Zoom, Google Meet, Microsoft Teams, Discord y TikTok Live Studio.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3 data-i18n="f1t">Cable USB gratis y Wi-Fi mDNS</h3>
+        <p data-i18n="f1d">Conexión automática por cable USB sin límites ni cortes, o autodetección inalámbrica en tu red Wi-Fi local para Android e iPhone.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2t">Micrófono en tiempo real (~35 ms)</h3>
+        <p data-i18n="f2d">Usa el micrófono de tu celular con ajuste fino Sync A/V o cualquier micrófono externo USB/auriculares de tu PC con medidor VU en vivo.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3t">720p, 1080p, 4K y 8K inteligente</h3>
+        <p data-i18n="f3d">Detecta las capacidades reales del sensor de tu teléfono, con zoom real, cambio de lente, linterna y rotación 90° sin cortar el video.</p>
+      </div>
+    </div>
+
+    <div class="formats">
+      <div class="fmt-box"><strong>Auto</strong><span data-i18n="fmtAuto">Sigue tu teléfono</span></div>
+      <div class="fmt-box"><strong>9:16</strong><span>TikTok / Reels</span></div>
+      <div class="fmt-box"><strong>16:9</strong><span>YouTube / PC</span></div>
+      <div class="fmt-box"><strong>4:5</strong><span>Instagram</span></div>
+      <div class="fmt-box"><strong>1:1</strong><span data-i18n="fmtSquare">Cuadrado</span></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="container">
+    <h2 class="sec-title" data-i18n="priceTitle">Simple y transparente</h2>
+    <p class="sec-sub" data-i18n="priceSub">Empieza gratis por USB o Wi-Fi y pasa a Pro cuando quieras eliminar la marca de agua.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h3 data-i18n="planFree">Plan Gratis</h3>
+        <div class="price-num">$0 <span>USD</span></div>
+        <ul>
+          <li data-i18n="pf1">✓ Cable USB y Wi-Fi mDNS ilimitados</li>
+          <li data-i18n="pf2">✓ Formatos 9:16, 16:9, 4:5, 1:1 y Auto</li>
+          <li data-i18n="pf3">✓ Micrófono celular + externo en tiempo real</li>
+          <li data-i18n="pf4">• Marca de agua discreta esquina inferior derecha</li>
+        </ul>
+      </div>
+      <div class="price-card pro">
+        <h3>StreamCam Studio Pro</h3>
+        <div class="price-num">$20 <span data-i18n="perYear">USD / año</span></div>
+        <ul>
+          <li data-i18n="pp1">✓ Todo lo incluido en el Plan Gratis</li>
+          <li data-i18n="pp2">✓ <strong>Sin marca de agua</strong> en vista previa y cámara virtual</li>
+          <li data-i18n="pp3">✓ Activación directa desde Google Play / App Store</li>
+          <li data-i18n="pp4">✓ Privacidad 100% local sin servidores externos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>StreamCam Studio</strong> • Privacidad local (USB &amp; Wi-Fi)</div>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="navPrivacy">Política de Privacidad</a>
+        <a href="terms.html" data-i18n="navTerms">Términos</a>
+        <a href="assets/Guia_Usuario_StreamCam_Studio.pdf" target="_blank" data-i18n="btnPdf">Guía PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      es: {
+        navFeatures:"Funciones", navDownloads:"Descargar", navPricing:"Precios", navPrivacy:"Privacidad", navTerms:"Términos",
+        heroBadge:"USB 100% Gratis • Android & iPhone • Micrófono en tiempo real",
+        heroTitle1:"Convierte tu teléfono en una", heroTitle2:"cámara web profesional",
+        heroDesc:"Transmite desde tu Android o iPhone a Windows por cable USB gratuito o Wi-Fi automático. Formatos listos para TikTok, Instagram y YouTube, zoom real y micrófono sin retardo.",
+        btnWin:"Descargar para Windows (Setup.exe)", btnPdf:"Guía del Usuario (PDF)",
+        featTitle:"Pensado para creadores, clases y videollamadas",
+        featSub:"Calidad real de la cámara de tu teléfono en OBS Studio, Zoom, Google Meet, Microsoft Teams, Discord y TikTok Live Studio.",
+        f1t:"Cable USB gratis y Wi-Fi mDNS", f1d:"Conexión automática por cable USB sin límites ni cortes, o autodetección inalámbrica en tu red Wi-Fi local para Android e iPhone.",
+        f2t:"Micrófono en tiempo real (~35 ms)", f2d:"Usa el micrófono de tu celular con ajuste fino Sync A/V o cualquier micrófono externo USB/auriculares de tu PC con medidor VU en vivo.",
+        f3t:"720p, 1080p, 4K y 8K inteligente", f3d:"Detecta las capacidades reales del sensor de tu teléfono, con zoom real, cambio de lente, linterna y rotación 90° sin cortar el video.",
+        fmtAuto:"Sigue tu teléfono", fmtSquare:"Cuadrado",
+        priceTitle:"Simple y transparente", priceSub:"Empieza gratis por USB o Wi-Fi y pasa a Pro cuando quieras eliminar la marca de agua.",
+        planFree:"Plan Gratis", perYear:"USD / año"
+      },
+      en: {
+        navFeatures:"Features", navDownloads:"Download", navPricing:"Pricing", navPrivacy:"Privacy", navTerms:"Terms",
+        heroBadge:"100% Free USB • Android & iPhone • Real-time Microphone",
+        heroTitle1:"Turn your phone into a", heroTitle2:"pro studio webcam",
+        heroDesc:"Stream from Android or iPhone to Windows via free USB cable or automatic Wi-Fi. Creator formats for TikTok, Instagram & YouTube, real zoom, and ultra-low-latency audio.",
+        btnWin:"Download for Windows (Setup.exe)", btnPdf:"User Guide (PDF)",
+        featTitle:"Built for creators, classes, and video calls",
+        featSub:"True phone camera quality inside OBS Studio, Zoom, Google Meet, Microsoft Teams, Discord, and TikTok Live Studio.",
+        f1t:"Free USB Cable & Wi-Fi mDNS", f1d:"Automatic low-latency USB tunneling with zero limits, or instant Wi-Fi discovery on your local network for Android & iPhone.",
+        f2t:"Real-time Microphone (~35 ms)", f2d:"Use your phone mic with live A/V Sync fine-tuning or any external USB/headset mic on your PC with a live VU meter.",
+        f3t:"Smart 720p, 1080p, 4K & 8K", f3d:"Reads real sensor capabilities with real optical/digital zoom, lens switching, flashlight, and 90° rotation without interrupting video.",
+        fmtAuto:"Follows phone", fmtSquare:"Square",
+        priceTitle:"Simple & transparent", priceSub:"Start free over USB or Wi-Fi and upgrade to Pro anytime to remove the watermark.",
+        planFree:"Free Plan", perYear:"USD / year"
+      },
+      pt: {
+        navFeatures:"Recursos", navDownloads:"Baixar", navPricing:"Preços", navPrivacy:"Privacidade", navTerms:"Termos",
+        heroBadge:"USB 100% Grátis • Android e iPhone • Microfone em tempo real",
+        heroTitle1:"Transforme seu celular em uma", heroTitle2:"webcam profissional",
+        heroDesc:"Transmita do seu Android ou iPhone para Windows por cabo USB gratuito ou Wi-Fi automático. Formatos para TikTok, Instagram e YouTube, zoom real e áudio sem atraso.",
+        btnWin:"Baixar para Windows (Setup.exe)", btnPdf:"Guia do Usuário (PDF)",
+        featTitle:"Feito para criadores, aulas e videochamadas",
+        featSub:"Qualidade real da câmera do seu celular no OBS Studio, Zoom, Google Meet, Teams, Discord e TikTok Live Studio.",
+        f1t:"Cabo USB grátis e Wi-Fi mDNS", f1d:"Conexão automática por cabo USB sem limites, ou descoberta automática na rede Wi-Fi local para Android e iPhone.",
+        f2t:"Microfone em tempo real (~35 ms)", f2d:"Use o microfone do celular com ajuste Sync A/V ou qualquer microfone externo do PC com medidor VU ao vivo.",
+        f3t:"720p, 1080p, 4K e 8K inteligente", f3d:"Consulta as capacidades reais do sensor com zoom real, troca de lente, lanterna e rotação 90° sem interromper o vídeo.",
+        fmtAuto:"Segue o celular", fmtSquare:"Quadrado",
+        priceTitle:"Simples e transparente", priceSub:"Comece grátis por USB ou Wi-Fi e assine o Pro quando quiser remover a marca d'água.",
+        planFree:"Plano Grátis", perYear:"USD / ano"
+      },
+      fr: {
+        navFeatures:"Fonctions", navDownloads:"Télécharger", navPricing:"Tarifs", navPrivacy:"Confidentialité", navTerms:"Conditions",
+        heroBadge:"USB 100% Gratuit • Android & iPhone • Micro temps réel",
+        heroTitle1:"Transformez votre téléphone en", heroTitle2:"webcam professionnelle",
+        heroDesc:"Diffusez depuis Android ou iPhone vers Windows par câble USB gratuit ou Wi-Fi automatique. Formats TikTok, Instagram et YouTube, zoom réel et micro sans latence.",
+        btnWin:"Télécharger pour Windows (Setup.exe)", btnPdf:"Guide Utilisateur (PDF)",
+        featTitle:"Conçu pour les créateurs, cours et visioconférences",
+        featSub:"La vraie qualité de votre caméra mobile dans OBS Studio, Zoom, Google Meet, Teams, Discord et TikTok Live Studio.",
+        f1t:"Câble USB gratuit & Wi-Fi mDNS", f1d:"Tunnel USB automatique basse latence ou détection Wi-Fi instantanée sur votre réseau local pour Android et iPhone.",
+        f2t:"Micro en temps réel (~35 ms)", f2d:"Utilisez le micro du téléphone avec réglage Sync A/V ou tout micro externe de votre PC avec VU-mètre en direct.",
+        f3t:"720p, 1080p, 4K et 8K intelligents", f3d:"Détecte les vraies capacités du capteur avec zoom réel, changement d'objectif, flash et rotation 90° sans coupure.",
+        fmtAuto:"Suit le téléphone", fmtSquare:"Carré",
+        priceTitle:"Simple et transparent", priceSub:"Commencez gratuitement en USB ou Wi-Fi et passez à Pro pour retirer le filigrane.",
+        planFree:"Offre Gratuite", perYear:"USD / an"
+      }
+    };
+    function setLang(code) {
+      const dict = I18N[code] || I18N.es;
+      document.documentElement.lang = code;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent.toLowerCase() === code);
+      });
+    }
+  </script>
+</body>
+</html>
