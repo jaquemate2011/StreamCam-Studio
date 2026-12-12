@@ -35,9 +35,9 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        <!-- Google AdMob App ID (ID oficial de prueba; reemplázalo por tu App ID real de AdMob para producción) -->
+        <!-- Google AdMob App ID oficial de producción -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-6445154789559640~1634817036" />
     </application>
 </manifest>
