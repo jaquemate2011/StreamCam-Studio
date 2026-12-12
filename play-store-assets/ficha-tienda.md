@@ -70,4 +70,4 @@ Free plan includes unlimited USB & Wi-Fi with a subtle watermark. Optional Strea
 ## Respuestas rápidas para "Seguridad de datos" en Google Play Console
 - ¿Tu app recopila o comparte alguno de los tipos de datos de usuario obligatorios? **No**
 - ¿Todo el procesamiento de cámara y micrófono ocurre de forma local en el dispositivo / LAN? **Sí**
-- URL de Política de Privacidad: `https://<tu-usuario>.github.io/streamcam-studio/privacy.html`
+- URL de Política de Privacidad: `https://jaquemate2011.github.io/StreamCam-Studio/privacy.html`
