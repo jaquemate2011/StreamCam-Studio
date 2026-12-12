@@ -1,13 +1,22 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'config/ad_config.dart';
 import 'l10n/app_strings.dart';
 import 'models/stream_models.dart';
 import 'services/camerax_bridge.dart';
 import 'services/subscription_service.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (AdConfig.isSupportedPlatform) {
+    try {
+      await MobileAds.instance.initialize();
+    } catch (e) {
+      debugPrint('[AdMob] Inicialización omitida: $e');
+    }
+  }
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -66,6 +75,10 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
   double _baseZoomOnPinch = 1.0;
   AppLang _lang = AppStrings.detectSystemLanguage();
 
+  // Banner publicitario discreto de AdMob (solo visible en Plan Gratuito)
+  BannerAd? _bannerAd;
+  bool _bannerLoaded = false;
+
   ResolutionChangeResult? _friendlyNotice;
   String _lastConnectionMode = 'none';
   String? _connectionToastText;
@@ -81,6 +94,11 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
         if (!mounted) return;
         setState(() => _proSimulated = isPro);
         _bridge.setProStatus(isPro);
+        if (isPro) {
+          _disposeBannerAd();
+        } else {
+          _loadBannerAd();
+        }
         if (msg != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(msg)),
@@ -89,13 +107,60 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
       },
     );
     _subscriptionService.initialize();
+    _loadBannerAd();
     _initCamera();
+  }
+
+  void _loadBannerAd() {
+    if (_proSimulated || !AdConfig.isSupportedPlatform) return;
+    final unitId = AdConfig.bannerAdUnitId;
+    if (unitId.isEmpty || _bannerAd != null) return;
+
+    final banner = BannerAd(
+      adUnitId: unitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          if (!mounted || _proSimulated) {
+            ad.dispose();
+            return;
+          }
+          setState(() {
+            _bannerAd = ad as BannerAd;
+            _bannerLoaded = true;
+          });
+        },
+        onAdFailedToLoad: (ad, err) {
+          debugPrint('[AdMob] Banner no cargado: ${err.message}');
+          ad.dispose();
+          if (mounted) {
+            setState(() {
+              _bannerAd = null;
+              _bannerLoaded = false;
+            });
+          }
+        },
+      ),
+    );
+    banner.load();
+  }
+
+  void _disposeBannerAd() {
+    _bannerAd?.dispose();
+    _bannerAd = null;
+    if (mounted && _bannerLoaded) {
+      setState(() => _bannerLoaded = false);
+    } else {
+      _bannerLoaded = false;
+    }
   }
 
   @override
   void dispose() {
     _telemetryTimer?.cancel();
     _toastTimer?.cancel();
+    _bannerAd?.dispose();
     _subscriptionService.dispose();
     super.dispose();
   }
@@ -425,9 +490,11 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
   }
 
   void _showProSheet() {
+    final t = AppStrings(_lang);
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF101521),
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -446,7 +513,7 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
                   Expanded(
                     child: Text(
                       _proSimulated
-                          ? 'StreamCam Studio Pro activo'
+                          ? t.proSheetActiveTitle
                           : 'StreamCam Studio Pro (${_subscriptionService.priceLabel})',
                       style: const TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w700),
@@ -454,13 +521,59 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(11),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.04),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.09),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.proSheetFreeTitle,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF6EE7B7),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      t.proSheetFreeDesc,
+                      style: const TextStyle(
+                        fontSize: 11.8,
+                        color: Color(0xFF94A3B8),
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 10),
-              const Text(
-                '• Elimina la marca de agua en tu teléfono, vista previa y Cámara Virtual.\n'
-                '• La conexión por Cable USB y Wi-Fi sigue siendo ilimitada.\n'
-                '• Suscripción anual gestionada de forma segura por Google Play / App Store.',
-                style: TextStyle(
-                    fontSize: 12.5, color: Color(0xFFCBD5E1), height: 1.5),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFF7C3AED).withValues(alpha: 0.18),
+                      const Color(0xFF0284C7).withValues(alpha: 0.12),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFFA855F7).withValues(alpha: 0.45),
+                  ),
+                ),
+                child: Text(
+                  t.proSheetProDesc,
+                  style: const TextStyle(
+                      fontSize: 12.3, color: Color(0xFFE2E8F0), height: 1.5),
+                ),
               ),
               const SizedBox(height: 16),
               if (!_proSimulated)
@@ -481,7 +594,7 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
                   },
                   icon: const Icon(Icons.star_rounded),
                   label: Text(
-                    'Suscribirme (${_subscriptionService.priceLabel})',
+                    t.proSubscribeCta(_subscriptionService.priceLabel),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -493,12 +606,67 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
                   Navigator.pop(context);
                 },
                 icon: const Icon(Icons.restore_rounded, size: 18),
-                label: const Text('Restaurar compra'),
+                label: Text(t.restorePurchase),
               ),
             ],
           ),
         );
       },
+    );
+  }
+
+  /// Barra inferior discreta de Google AdMob (nunca cubre el área de la cámara).
+  /// Se oculta inmediatamente al activar Plan Pro (USD 25/año).
+  Widget _buildBottomAdBar(AppStrings t) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF080B11),
+        border: Border(
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: _bannerLoaded && _bannerAd != null
+              ? _bannerAd!.size.height.toDouble()
+              : 50,
+          child: Center(
+            child: _bannerLoaded && _bannerAd != null
+                ? SizedBox(
+                    width: _bannerAd!.size.width.toDouble(),
+                    height: _bannerAd!.size.height.toDouble(),
+                    child: AdWidget(ad: _bannerAd!),
+                  )
+                : InkWell(
+                    onTap: _showProSheet,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.workspace_premium_rounded,
+                              size: 14, color: Color(0xFFC084FC)),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              t.adStripFallback,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF94A3B8),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -535,6 +703,7 @@ class _StudioCameraScreenState extends State<StudioCameraScreen> {
     ];
 
     return Scaffold(
+      bottomNavigationBar: _proSimulated ? null : _buildBottomAdBar(t),
       body: Stack(
         fit: StackFit.expand,
         children: [

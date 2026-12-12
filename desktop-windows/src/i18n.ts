@@ -1,3 +1,4 @@
+// Para sumar Italiano ("it") u otros idiomas: agrégala a LangCode, LANGUAGE_OPTIONS y DICT.
 export type LangCode = "es" | "en" | "pt" | "fr";
 
 export const LANGUAGE_OPTIONS: { code: LangCode; label: string }[] = [
@@ -79,6 +80,10 @@ export interface DesktopStrings {
   simProTitle: string;
   simProOnSub: string;
   simProOffSub: string;
+  adSpaceTag: string;
+  adSpaceTitle: string;
+  adSpaceDesc: string;
+  adSpaceCta: string;
   toastUsbTitle: string;
   toastUsbSub: string;
   toastWifiTitle: string;
@@ -95,8 +100,8 @@ const DICT: Record<LangCode, DesktopStrings> = {
     connectedUsb: "Conectado por USB",
     connectedWifi: "Conectado por Wi-Fi",
     demoPreview: "Vista previa interactiva",
-    proActivePill: "Pro activo (USD 20/año)",
-    freeModePill: "Modo Gratis • Probar Pro",
+    proActivePill: "Pro activo (USD 25/año)",
+    freeModePill: "Gratis • Pro USD 25/año",
     emptyTitle: "Conecta tu Android o iPhone",
     emptyDesc:
       "Conecta tu teléfono Android por cable USB gratuito (ADB automático) o usa Wi-Fi mDNS / Bonjour para Android e iPhone en la misma red.",
@@ -148,10 +153,15 @@ const DICT: Record<LangCode, DesktopStrings> = {
     vcamStop: "Detener Cámara Virtual",
     croppedOutput: "Salida recortada",
     framesSent: "Frames enviados",
-    watermarkTitle: "Marca de agua y Plan Pro",
-    simProTitle: "Simular Pro (USD 20/año)",
-    simProOnSub: "Marca de agua desactivada",
-    simProOffSub: "Marca de agua discreta esquina inferior derecha",
+    watermarkTitle: "Plan Gratis y Plan Pro",
+    simProTitle: "Plan Pro (USD 25/año)",
+    simProOnSub: "100% sin publicidad y sin marca de agua",
+    simProOffSub: "Plan Gratis: todas las funciones + publicidad y marca de agua",
+    adSpaceTag: "Espacio publicitario • Plan Gratis",
+    adSpaceTitle: "Experiencia 100% sin publicidad ni marca de agua",
+    adSpaceDesc:
+      "USB gratis, Wi-Fi, 4K/8K y formatos creadores ya están desbloqueados. Pasa a Pro por USD 25/año (streamcam_pro_yearly) para quitar anuncios y marca de agua.",
+    adSpaceCta: "Pasar a Pro — USD 25/año",
     toastUsbTitle: "Conectado por Cable USB",
     toastUsbSub: "Conexión gratuita de baja latencia vía ADB",
     toastWifiTitle: "Conectado por Wi-Fi",
@@ -172,8 +182,8 @@ const DICT: Record<LangCode, DesktopStrings> = {
     connectedUsb: "Connected via USB",
     connectedWifi: "Connected via Wi-Fi",
     demoPreview: "Interactive preview",
-    proActivePill: "Pro Active ($20/yr)",
-    freeModePill: "Free Mode • Try Pro",
+    proActivePill: "Pro Active ($25/yr)",
+    freeModePill: "Free • Go Pro ($25/yr)",
     emptyTitle: "Connect your Android or iPhone",
     emptyDesc:
       "Plug in Android via free USB cable (auto ADB) or connect Android & iPhone automatically over Wi-Fi mDNS / Bonjour on your local network.",
@@ -225,10 +235,15 @@ const DICT: Record<LangCode, DesktopStrings> = {
     vcamStop: "Stop Virtual Camera",
     croppedOutput: "Cropped output",
     framesSent: "Frames pushed",
-    watermarkTitle: "Watermark & Pro Plan",
-    simProTitle: "Simulate Pro ($20/yr)",
-    simProOnSub: "Watermark disabled",
-    simProOffSub: "Subtle bottom-right watermark active",
+    watermarkTitle: "Free & Pro Plan",
+    simProTitle: "Pro Plan ($25/yr)",
+    simProOnSub: "100% ad-free & watermark-free",
+    simProOffSub: "Free Plan: all features unlocked + discreet ads & watermark",
+    adSpaceTag: "Ad Space • Free Plan",
+    adSpaceTitle: "100% Ad-Free & Watermark-Free Studio",
+    adSpaceDesc:
+      "Free USB, Wi-Fi, 4K/8K & creator formats are already unlocked. Upgrade to Pro ($25/yr) to remove all ads and the watermark.",
+    adSpaceCta: "Go Pro — $25/yr",
     toastUsbTitle: "Connected via USB Cable",
     toastUsbSub: "Free low-latency ADB connection",
     toastWifiTitle: "Connected via Wi-Fi",
@@ -249,8 +264,8 @@ const DICT: Record<LangCode, DesktopStrings> = {
     connectedUsb: "Conectado por USB",
     connectedWifi: "Conectado por Wi-Fi",
     demoPreview: "Pré-visualização interativa",
-    proActivePill: "Pro ativo (US$ 20/ano)",
-    freeModePill: "Modo Grátis • Testar Pro",
+    proActivePill: "Pro ativo (US$ 25/ano)",
+    freeModePill: "Grátis • Pro US$ 25/ano",
     emptyTitle: "Conecte seu Android ou iPhone",
     emptyDesc:
       "Conecte seu Android por cabo USB gratuito (ADB automático) ou use Wi-Fi mDNS / Bonjour para Android e iPhone na mesma rede.",
@@ -302,10 +317,15 @@ const DICT: Record<LangCode, DesktopStrings> = {
     vcamStop: "Parar Câmera Virtual",
     croppedOutput: "Saída recortada",
     framesSent: "Frames enviados",
-    watermarkTitle: "Marca d'água e Plano Pro",
-    simProTitle: "Simular Pro (US$ 20/ano)",
-    simProOnSub: "Marca d'água desativada",
-    simProOffSub: "Marca d'água discreta no canto inferior direito",
+    watermarkTitle: "Plano Grátis e Plano Pro",
+    simProTitle: "Plano Pro (US$ 25/ano)",
+    simProOnSub: "100% sem publicidade e sem marca d'água",
+    simProOffSub: "Plano Grátis: todos os recursos + anúncios discretos e marca d'água",
+    adSpaceTag: "Espaço publicitário • Plano Grátis",
+    adSpaceTitle: "Experiência 100% sem publicidade e sem marca d'água",
+    adSpaceDesc:
+      "USB grátis, Wi-Fi, 4K/8K e formatos criadores já liberados. Assine o Pro por US$ 25/ano para remover anúncios e marca d'água.",
+    adSpaceCta: "Assinar Pro — US$ 25/ano",
     toastUsbTitle: "Conectado por Cabo USB",
     toastUsbSub: "Conexão gratuita de baixa latência via ADB",
     toastWifiTitle: "Conectado por Wi-Fi",
@@ -326,8 +346,8 @@ const DICT: Record<LangCode, DesktopStrings> = {
     connectedUsb: "Connecté par USB",
     connectedWifi: "Connecté en Wi-Fi",
     demoPreview: "Aperçu interactif",
-    proActivePill: "Pro actif (20 $/an)",
-    freeModePill: "Gratuit • Essayer Pro",
+    proActivePill: "Pro actif (25 $/an)",
+    freeModePill: "Gratuit • Pro 25 $/an",
     emptyTitle: "Connectez votre Android ou iPhone",
     emptyDesc:
       "Branchez votre Android par câble USB gratuit (ADB auto) ou utilisez le Wi-Fi mDNS / Bonjour pour Android et iPhone sur le même réseau.",
@@ -379,10 +399,15 @@ const DICT: Record<LangCode, DesktopStrings> = {
     vcamStop: "Arrêter la Caméra Virtuelle",
     croppedOutput: "Sortie recadrée",
     framesSent: "Images envoyées",
-    watermarkTitle: "Filigrane et Offre Pro",
-    simProTitle: "Simuler Pro (20 $/an)",
-    simProOnSub: "Filigrane désactivé",
-    simProOffSub: "Filigrane discret en bas à droite",
+    watermarkTitle: "Offre Gratuite et Pro",
+    simProTitle: "Offre Pro (25 $/an)",
+    simProOnSub: "100 % sans publicité et sans filigrane",
+    simProOffSub: "Gratuit : toutes les fonctions + pub discrète et filigrane",
+    adSpaceTag: "Espace publicitaire • Gratuit",
+    adSpaceTitle: "Expérience 100 % sans publicité ni filigrane",
+    adSpaceDesc:
+      "USB gratuit, Wi-Fi, 4K/8K et formats créateurs déjà inclus. Passez à Pro (25 $/an) pour supprimer publicité et filigrane.",
+    adSpaceCta: "Passer à Pro — 25 $/an",
     toastUsbTitle: "Connecté par câble USB",
     toastUsbSub: "Connexion ADB gratuite basse latence",
     toastWifiTitle: "Connecté en Wi-Fi",

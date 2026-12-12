@@ -1778,6 +1778,19 @@ export default function App() {
               </button>
             </div>
           </div>
+
+          {/* Bloque discreto de espacio publicitario (solo visible en Plan Gratis; desaparece al instante en Pro) */}
+          {!proSimulated && (
+            <div className="ad-slot-card" role="complementary" aria-label={t.adSpaceTag}>
+              <div className="ad-slot-badge">{t.adSpaceTag}</div>
+              <div className="ad-slot-title">{t.adSpaceTitle}</div>
+              <p className="ad-slot-desc">{t.adSpaceDesc}</p>
+              <button className="ad-slot-btn" onClick={handleTogglePro}>
+                <Crown size={13} />
+                {t.adSpaceCta}
+              </button>
+            </div>
+          )}
         </aside>
       </main>
     </div>

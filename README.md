@@ -9,7 +9,7 @@ Aplicación multiplataforma de cámara web profesional con interfaz oscura, mode
   - Autodetección por red local Wi-Fi mediante **mDNS** (`_streamcam._tcp.local.`).
   - Selector de resoluciones siempre visible: **720p HD**, **1080p Full HD**, **4K** y **8K**, validado contra las capacidades reales del sensor del teléfono.
   - Aviso amigable sin interrupción de video cuando el dispositivo no soporta 4K u 8K.
-  - Marca de agua discreta y semitransparente en la esquina inferior derecha + interruptor de prueba para simular suscripción **Pro (USD 20/año)**.
+  - Plan Gratuito con todas las funciones desbloqueadas (publicidad discreta y marca de agua) + Plan **Pro (USD 25/año, `streamcam_pro_yearly`)** 100 % sin publicidad y sin marca de agua.
   - Pipeline de **Cámara Virtual para Windows** (memoria compartida para driver DirectShow/MediaFoundation + puente MJPEG local listo para OBS/Zoom/Teams).
 - [`mobile-app/`](mobile-app/) — Aplicación móvil Android construida con **Flutter + CameraX (Kotlin)**.
   - Consulta real del sensor mediante `Camera2CameraInfo` y `StreamConfigurationMap`.

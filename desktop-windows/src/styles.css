@@ -1138,3 +1138,58 @@ button:disabled {
 .slider-row input[type="range"] {
   flex: 1;
 }
+
+/* Bloque discreto de espacio publicitario en Plan Gratuito (desaparece en Pro) */
+.ad-slot-card {
+  background: linear-gradient(155deg, rgba(168, 85, 247, 0.1), rgba(16, 21, 33, 0.95) 60%);
+  border: 1px dashed rgba(168, 85, 247, 0.42);
+  border-radius: var(--radius-lg);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ad-slot-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.ad-slot-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.ad-slot-desc {
+  font-size: 11.2px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ad-slot-btn {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 11.8px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #ffffff;
+  transition: opacity 0.16s ease;
+}
+
+.ad-slot-btn:hover {
+  opacity: 0.92;
+}

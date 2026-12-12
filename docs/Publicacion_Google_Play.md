@@ -1,6 +1,6 @@
 # Guía rápida de publicación en Google Play Store — StreamCam Studio
 
-Este documento resume los pasos exactos para publicar y comercializar **StreamCam Studio** en Google Play Store con suscripción anual (**USD 20/año**).
+Este documento resume los pasos exactos para publicar y comercializar **StreamCam Studio** en Google Play Store con Plan Gratuito (con Google AdMob y marca de agua) y suscripción anual Pro (**USD 25/año**, 100 % sin publicidad y sin marca de agua).
 
 ## 1. Crear llave de firma oficial (una sola vez)
 
@@ -39,12 +39,12 @@ El archivo listo para subir se genera en:
 
 1. Crea una cuenta de desarrollador en [play.google.com/console](https://play.google.com/console) (pago único de USD 25).
 2. Crea la app **StreamCam Studio** (`applicationId: com.streamcam.studio`).
-3. **Monetización (Suscripción USD 20/año)**:
-   - Ve a *Monetizar -> Productos -> Suscripciones* y crea el producto `streamcam_pro_yearly` con plan base anual de **USD 20.00**.
-   - En la siguiente iteración comercial reemplazamos el interruptor de prueba ("Simular Pro") por el paquete oficial `in_app_purchase` de Flutter conectado a `streamcam_pro_yearly` (Android Play Billing + Apple StoreKit).
+3. **Monetización (Suscripción USD 25/año + Google AdMob en Plan Gratuito)**:
+   - Ve a *Monetizar -> Productos -> Suscripciones* y crea el producto `streamcam_pro_yearly` con plan base anual de **USD 25.00** (100 % sin publicidad y sin marca de agua).
+   - Para los anuncios del Plan Gratuito, pega tus IDs reales de AdMob en `mobile-app/lib/config/ad_config.dart` (`useTestAds = false`) y en `AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`).
 4. **Seguridad de datos y Política de privacidad**:
-   - Declara que la cámara y el micrófono se procesan **100% en red local (USB / Wi-Fi privado)** y **no se suben a servidores externos ni se recopilan datos personales**.
-   - Publica una URL pública sencilla de Política de Privacidad y otra de descarga del instalador de Windows (`StreamCam Studio Setup.exe`) / Mac.
+   - Declara que la cámara y el micrófono se procesan **100% en red local (USB / Wi-Fi privado)** y **no se suben a servidores externos**, y marca "Sí, contiene anuncios" por el uso de **Google AdMob** en el Plan Gratuito.
+   - Usa tu URL pública de Política de Privacidad: `https://jaquemate2011.github.io/StreamCam-Studio/privacy.html`.
 5. **Ficha de la tienda**:
    - Ícono 512×512: ya generado en `desktop-windows/src-tauri/icons/icon.png`.
    - Capturas de pantalla del teléfono + capturas de Windows (las que ya tomaste muestran el modo USB, 16:9, 4:5 y 1:1).

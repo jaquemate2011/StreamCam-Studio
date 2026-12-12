@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
-/// Servicio oficial de suscripción anual (USD 20/año) conectado a
+/// Servicio oficial de suscripción anual (USD 25/año) conectado a
 /// Google Play Billing (Android) y StoreKit (iOS/iPhone).
 class SubscriptionService {
   static const String proYearlyProductId = 'streamcam_pro_yearly';
@@ -12,7 +12,7 @@ class SubscriptionService {
 
   bool storeAvailable = false;
   bool isPro = false;
-  String priceLabel = 'USD 20/año';
+  String priceLabel = 'USD 25/año';
   ProductDetails? _yearlyProduct;
 
   final void Function(bool isPro, String? statusMessage) onProChanged;
@@ -78,7 +78,10 @@ class SubscriptionService {
       if (details.status == PurchaseStatus.purchased ||
           details.status == PurchaseStatus.restored) {
         isPro = true;
-        onProChanged(true, '¡StreamCam Studio Pro activo! Marca de agua eliminada.');
+        onProChanged(
+          true,
+          '¡StreamCam Studio Pro activo! Publicidad y marca de agua eliminadas.',
+        );
       } else if (details.status == PurchaseStatus.error) {
         onProChanged(isPro, details.error?.message ?? 'No se pudo completar la compra.');
       }

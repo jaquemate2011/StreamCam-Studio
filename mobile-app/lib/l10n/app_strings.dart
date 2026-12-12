@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+// Para sumar Italiano (it) u otros idiomas: agrega `it` al enum y completa los switch.
 enum AppLang { es, en, pt, fr }
 
 class AppStrings {
@@ -72,10 +73,82 @@ class AppStrings {
       };
 
   String get proActive => switch (lang) {
-        AppLang.es => 'Pro USD 20/año',
-        AppLang.en => 'Pro \$20/yr',
-        AppLang.pt => 'Pro US\$ 20/ano',
-        AppLang.fr => 'Pro 20 \$/an',
+        AppLang.es => 'Pro USD 25/año',
+        AppLang.en => 'Pro \$25/yr',
+        AppLang.pt => 'Pro US\$ 25/ano',
+        AppLang.fr => 'Pro 25 \$/an',
+      };
+
+  String get proBadgeFree => switch (lang) {
+        AppLang.es => 'Pro • Sin anuncios',
+        AppLang.en => 'Pro • Ad-free',
+        AppLang.pt => 'Pro • Sem anúncios',
+        AppLang.fr => 'Pro • Sans pub',
+      };
+
+  String get proSheetActiveTitle => switch (lang) {
+        AppLang.es => 'StreamCam Studio Pro activo',
+        AppLang.en => 'StreamCam Studio Pro active',
+        AppLang.pt => 'StreamCam Studio Pro ativo',
+        AppLang.fr => 'StreamCam Studio Pro actif',
+      };
+
+  String get proSheetFreeTitle => switch (lang) {
+        AppLang.es => 'Plan Gratis (\$0)',
+        AppLang.en => 'Free Plan (\$0)',
+        AppLang.pt => 'Plano Grátis (\$0)',
+        AppLang.fr => 'Offre Gratuite (0 \$)',
+      };
+
+  String get proSheetFreeDesc => switch (lang) {
+        AppLang.es =>
+          'Todas las funciones desbloqueadas (USB gratis, Wi-Fi, hasta 4K/8K, formatos TikTok/Instagram/YouTube) con publicidad discreta y marca de agua.',
+        AppLang.en =>
+          'All features unlocked (free USB, Wi-Fi, up to 4K/8K, TikTok/Instagram/YouTube formats) with discreet ads and watermark.',
+        AppLang.pt =>
+          'Todos os recursos liberados (USB grátis, Wi-Fi, até 4K/8K, formatos TikTok/Instagram/YouTube) com publicidade discreta e marca d\'água.',
+        AppLang.fr =>
+          'Toutes les fonctions débloquées (USB gratuit, Wi-Fi, jusqu\'à 4K/8K, formats TikTok/Instagram/YouTube) avec publicité discrète et filigrane.',
+      };
+
+  String get proSheetProDesc => switch (lang) {
+        AppLang.es =>
+          '• Experiencia 100 % SIN PUBLICIDAD en toda la app.\n'
+          '• 100 % SIN MARCA DE AGUA en teléfono, vista previa y Cámara Virtual.\n'
+          '• Suscripción anual gestionada por Google Play / App Store (streamcam_pro_yearly).',
+        AppLang.en =>
+          '• 100% AD-FREE experience across the app.\n'
+          '• 100% WATERMARK-FREE on phone, preview, and Virtual Camera.\n'
+          '• Annual subscription billed safely via Google Play / App Store (streamcam_pro_yearly).',
+        AppLang.pt =>
+          '• Experiência 100% SEM PUBLICIDADE em todo o app.\n'
+          '• 100% SEM MARCA D\'ÁGUA no celular, pré-visualização e Câmera Virtual.\n'
+          '• Assinatura anual gerenciada pelo Google Play / App Store (streamcam_pro_yearly).',
+        AppLang.fr =>
+          '• Expérience 100 % SANS PUBLICITÉ dans toute l\'application.\n'
+          '• 100 % SANS FILIGRANE sur téléphone, aperçu et Caméra Virtuelle.\n'
+          '• Abonnement annuel géré par Google Play / App Store (streamcam_pro_yearly).',
+      };
+
+  String proSubscribeCta(String price) => switch (lang) {
+        AppLang.es => 'Pasar a Pro ($price) • Sin anuncios',
+        AppLang.en => 'Go Pro ($price) • Ad-free',
+        AppLang.pt => 'Assinar Pro ($price) • Sem anúncios',
+        AppLang.fr => 'Passer à Pro ($price) • Sans pub',
+      };
+
+  String get restorePurchase => switch (lang) {
+        AppLang.es => 'Restaurar compra',
+        AppLang.en => 'Restore purchase',
+        AppLang.pt => 'Restaurar compra',
+        AppLang.fr => 'Restaurer l\'achat',
+      };
+
+  String get adStripFallback => switch (lang) {
+        AppLang.es => 'Plan Gratis • Quita anuncios y marca de agua con Pro (USD 25/año)',
+        AppLang.en => 'Free Plan • Remove ads & watermark with Pro (\$25/yr)',
+        AppLang.pt => 'Plano Grátis • Remova anúncios e marca d\'água com Pro (US\$ 25/ano)',
+        AppLang.fr => 'Gratuit • Supprimez pub et filigrane avec Pro (25 \$/an)',
       };
 
   String get active => switch (lang) {
